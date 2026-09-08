@@ -4,6 +4,11 @@ import json
 import re
 import os
 
+try:
+    from . import display_utils
+except ImportError:
+    import display_utils
+
 def _read_manifest_version():
     manifest_path = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'LiveParameters.manifest')
     try:
@@ -118,25 +123,48 @@ def _save_palette_geometry(palette):
     # points the palette's lifecycle actually gives us: the user closing it
     # and the add-in being stopped (right before palette.deleteMe()).
     try:
-        _save_config({'palette_geometry': {
-            'width': palette.width,
-            'height': palette.height,
-            'left': palette.left,
-            'top': palette.top,
-            'docking_state': int(palette.dockingState),
-        }})
+        _save_config({
+            'palette_geometry': {
+                'width': palette.width,
+                'height': palette.height,
+                'left': palette.left,
+                'top': palette.top,
+                'docking_state': int(palette.dockingState),
+            },
+            'display_layout': display_utils.layout_signature(display_utils.get_displays()),
+        })
     except RuntimeError:
         pass
 
+
 def _restore_palette_geometry(palette):
     geometry = _load_config().get('palette_geometry', {})
+    if 'left' not in geometry or 'top' not in geometry:
+        return
+
     try:
-        if 'left' in geometry:
-            palette.left = geometry['left']
-        if 'top' in geometry:
-            palette.top = geometry['top']
+        width = geometry.get('width', palette.width)
+        height = geometry.get('height', palette.height)
+        left, top, report = display_utils.resolve_palette_position(
+            geometry['left'],
+            geometry['top'],
+            width,
+            height,
+        )
+
+        palette.left = left
+        palette.top = top
+
         if 'docking_state' in geometry:
             palette.dockingState = geometry['docking_state']
+
+        # Keep the stored geometry aligned with what Fusion actually opened on,
+        # so the next save captures the remapped location instead of the stale
+        # monitor-relative one.
+        if report.get('status') in ('remapped', 'clamped', 'ok'):
+            geometry['left'] = int(left)
+            geometry['top'] = int(top)
+            _save_config({'palette_geometry': geometry})
     except RuntimeError:
         pass
 
