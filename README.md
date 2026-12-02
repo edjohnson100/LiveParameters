@@ -27,11 +27,7 @@ The native Fusion dialog is **modal**, meaning it **must be dismissed** to conti
 
 **Multi-monitor palette fix:** palette geometry is now remapped onto the display Fusion is actually running on when the saved position belongs to a different monitor, so floating palettes stay visible instead of disappearing until Fusion is dragged. A standalone `PaletteDisplayCheck.py` diagnostic script was also added for troubleshooting saved palette positions.
 
-## Previous Release Notes
-
-### v1.2.2
-
-**Bug fix:** the Edit (✎) button could silently fail to open for a parameter whose comment contained a straight apostrophe (e.g. "what's") or a line break — fixed by properly encoding comments before they reach the edit dialog. A couple of related edge cases (an unescaped `"` in a text parameter's expression, or in an imported theme's ID) were found and fixed at the same time.
+*For older release notes, please see the **[CHANGELOG](CHANGELOG.md)**.*
 
 ## Installation
 
@@ -40,26 +36,24 @@ The native Fusion dialog is **modal**, meaning it **must be dismissed** to conti
 This add-in requires a quick manual installation. You can choose to install it in Fusion's default directory or a custom folder of your choice.
 
 #### Option 1: Install in the Default Fusion Directory
-1. **Download:** Download the source code as a ZIP file and extract the `LiveParameters-main` folder. Rename the folder to `LiveParameters` (remove the `-main` suffix) — Fusion requires the folder name to match the add-in name exactly, so it won't run correctly if you skip this step.
-Download the zip file using the green `Code` button above or simply click this link: [LiveParameters Main Branch](https://github.com/edjohnson100/LiveParameters/archive/refs/heads/main.zip)
-*(Alternatively, grab the `LiveParameters-vX.Y.Z.zip` asset from the [latest Release](https://github.com/edjohnson100/LiveParameters/releases/latest) — its folder is already named `LiveParameters`, so you can skip the rename step.)*
-2. **Move the Folder:** Move the entire `LiveParameters` folder into your native Fusion Scripts directory:
+1. **Download:** Download the latest release ZIP (`LiveParameters-vX.Y.Z.zip`) from the [Latest Release](https://github.com/edjohnson100/LiveParameters/releases/latest) and extract the `LiveParameters` folder (it is already named correctly for Fusion).
+   *(Alternatively, download the [LiveParameters Main Branch](https://github.com/edjohnson100/LiveParameters/archive/refs/heads/main.zip) or use the green `Code` button → **Download ZIP**, then extract and rename `LiveParameters-main` to `LiveParameters` — Fusion requires the folder name to match the add-in name exactly.)*
+2. **Move the Folder:** Move the entire `LiveParameters` folder into your native Fusion Add-Ins directory:
    * **Windows:** `%appdata%\Autodesk\Autodesk Fusion 360\API\AddIns`
      * *Note: This path is hidden by default in Windows. Copy and paste the entire path above into the File Explorer address bar to navigate there directly, bypassing the need to toggle hidden files/folders on.*
    * **Mac:** `~/Library/Application Support/Autodesk/Autodesk Fusion 360/API/AddIns`
-     * *Note: `~/Library` is hidden by default on macOS as well. In Finder, press `Cmd+Shift+G` (Go to Folder), paste the path above, and press Enter to navigate there directly. (Unverified on an actual Mac as of this writing — please confirm and adjust this note if it's not accurate.)*
+     * *Note: `~/Library` is hidden by default on macOS as well. In Finder, press `Cmd+Shift+G` (Go to Folder), paste the path above, and press Enter to navigate there directly.*
 3. **Open Fusion:** Press `Shift + S` to open the **Scripts and Add-Ins** dialog.
-4. **Run the Script:** Make sure the **Add-ins** filter checkbox is checked. You should see **LiveParameters** in the list of add-ins. You may want to check the 'Run on startup' option so it automatically runs when Fusion starts. Click the **Run** icon to execute the add-in.
+4. **Run the Add-in:** Make sure the **Add-Ins** filter checkbox is checked. You should see **LiveParameters** in the list of add-ins. You may want to check the **Run on startup** option so it automatically runs when Fusion starts. Click the **Run** icon to execute the add-in.
 
 #### Option 2: Install in a Custom Directory
-1. **Download:** Download the source code as a ZIP file and extract the `LiveParameters-main` folder. Rename the folder to `LiveParameters` (remove the `-main` suffix) — Fusion requires the folder name to match the add-in name exactly, so it won't run correctly if you skip this step.
-Download the zip file using the green `Code` button above or simply click this link: [LiveParameters Main Branch](https://github.com/edjohnson100/LiveParameters/archive/refs/heads/main.zip)
-*(Alternatively, grab the `LiveParameters-vX.Y.Z.zip` asset from the [latest Release](https://github.com/edjohnson100/LiveParameters/releases/latest) — its folder is already named `LiveParameters`, so you can skip the rename step.)*
+1. **Download:** Download the latest release ZIP (`LiveParameters-vX.Y.Z.zip`) from the [Latest Release](https://github.com/edjohnson100/LiveParameters/releases/latest) and extract the `LiveParameters` folder (it is already named correctly for Fusion).
+   *(Alternatively, download the [LiveParameters Main Branch](https://github.com/edjohnson100/LiveParameters/archive/refs/heads/main.zip) or use the green `Code` button → **Download ZIP**, then extract and rename `LiveParameters-main` to `LiveParameters` — Fusion requires the folder name to match the add-in name exactly.)*
 2. **Organize:** Create a dedicated folder on your computer for your Fusion tools (e.g., `Documents\Fusion_Tools`) and move the `LiveParameters` folder inside it.
 3. **Open Fusion:** Press `Shift + S` to open the **Scripts and Add-Ins** dialog.
 4. **Add the Add-in:** Click the grey **"+"** icon next to the search box at the top of the dialog and select **Script or add-in from device**.
 5. **Locate:** Navigate to your custom folder, select the `LiveParameters` folder, and click **Select Folder**.
-6. **Run the Add-in:** Make sure the **Add-ins** filter checkbox is checked. You should see **LiveParameters** in the list of add-ins. You may want to check the 'Run on startup' option so it automatically runs when Fusion starts. Click the **Run** icon to execute the add-in.
+6. **Run the Add-in:** Make sure the **Add-Ins** filter checkbox is checked. You should see **LiveParameters** in the list of add-ins. You may want to check the **Run on startup** option so it automatically runs when Fusion starts. Click the **Run** icon to execute the add-in.
 
 ## Using LiveParameters
 
